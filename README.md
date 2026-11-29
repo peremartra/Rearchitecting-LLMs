@@ -127,6 +127,27 @@ Most notebooks pin the versions the book was tested with in their first cell; ru
 - Latency, throughput and energy numbers (CH04, CH05, CH08, Appendices C and D) will not match the T4/L4 figures in the book; compare models against each other on the same machine. CodeCarbon (energy) reads real power only when it can run `sudo powermetrics` without a password prompt; otherwise it falls back to an estimate based on the CPU's rated power.
 - `bitsandbytes` 4-bit quantization (CH03, CH07, CH08) works on MPS with the versions the notebooks pin (0.49.2) and newer, and saves the same memory as on CUDA (Llama-3.2-3B: 2.3 GB in 4-bit vs 6.1 GB in fp16). It runs through a generic PyTorch path, though, so generating with a 4-bit model is much slower than on CUDA (under 1 token/s for Llama-3.2-3B).
 - Notebooks whose header says **A100** (CH08 NB04, CH13 NB02/NB03) use batch sizes sized for 40–80 GB of GPU memory. On a Mac with less unified memory, lower the per-step batch and raise gradient accumulation by the same factor, which keeps the effective batch unchanged (for example, in CH13 set `DISTILL_BATCH_SIZE = 1` and `ACCUMULATION_STEPS = 16`).
+- **M1 and M2 chips: training can be slow or silently wrong** ([pytorch/pytorch#207015](https://github.com/pytorch/pytorch/issues/207015)). On these chips PyTorch computes the gradient through a model's output layer with a slow fallback when the vocabulary has more than 32,768 tokens, which is true of every model in the book. macOS sometimes stops that computation while the screen is in use. PyTorch 2.15 and earlier then carry on with a wrong gradient, so the loss rises instead of falling; newer versions stop with an `Impacting Interactivity` error. M3 and newer chips are not affected. Until PyTorch fixes it, run this cell once before training. It only affects Macs, and only matrix products with an inner dimension over 32,768, which it computes in pieces with PyTorch's fast kernels:
+
+  ```python
+  import torch
+
+  if torch.backends.mps.is_available():
+      _mps_mm_lib = torch.library.Library("aten", "IMPL")
+
+      def _chunked_mps_mm(a, b, chunk=32768):
+          if a.shape[1] <= chunk:
+              return torch.ops.aten.mm.out(a, b, out=a.new_empty(a.shape[0], b.shape[1]))
+          out = None
+          for i in range(0, a.shape[1], chunk):
+              part = torch.ops.aten.mm.out(a[:, i:i + chunk], b[i:i + chunk], out=a.new_empty(a.shape[0], b.shape[1]))
+              out = part.float() if out is None else out.add_(part)
+          return out.to(a.dtype)
+
+      _mps_mm_lib.impl("mm", _chunked_mps_mm, "MPS")
+  ```
+
+  With it, CH02 NB02's distillation on an M2 Max matches the book's T4 loss (91.8648 vs 91.8650 after 100 batches) at 0.9 s per batch, against 1.4 s and a rising loss without it.
 
 **Status on Apple Silicon**
 
@@ -134,7 +155,7 @@ Tested on an M2 Max with 32 GB (macOS 26.4, PyTorch 2.15). Training runs were sh
 
 | Chapter | Notebooks run end to end on a Mac | Notes |
 |---|---|---|
-| 2 | NB01, NB02 | ~4 min each |
+| 2 | NB01, NB02 | ~4 min each. On M1/M2, NB02's training needs the workaround above |
 | 3 | NB01 | Run it with the versions its first cell installs: Phi-4-mini's remote code does not load with transformers 5. Loads Llama-3.1-8B in 4-bit (~20 min) |
 | 4 | NB01 Cosine Similarity | ~16 min |
 | 5 | NB01, NB02, NB03 | NB02's latency and memory sweep takes ~30 min |
