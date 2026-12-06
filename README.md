@@ -104,7 +104,7 @@ Teaching with *Rearchitecting LLMs*? A class, a study group or a company reading
 
 ## 🍏 Running the notebooks on a Mac (Apple Silicon)
 
-The notebooks are written for Colab GPUs, but they also run locally on Apple Silicon Macs (M1 or newer) through PyTorch's Metal backend (MPS). Every notebook picks its device in the same order: CUDA if available, then Apple Silicon (MPS), then CPU. GPU calls go through PyTorch's device-generic `torch.accelerator` API, so the same code runs unchanged on Colab and on a Mac; this needs PyTorch 2.10 or newer.
+The notebooks are written for Colab GPUs, but they also run locally on Apple Silicon Macs (M1 or newer) through PyTorch's Metal backend (MPS). Every notebook picks its device in the same order: CUDA if available, then Apple Silicon (MPS), then CPU. GPU calls go through PyTorch's device-generic `torch.accelerator` API, so the same code runs unchanged on Colab and locally (CUDA or Mac); this requires PyTorch 2.10 or newer in any local setup.
 
 **Setup**
 

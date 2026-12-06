@@ -23,8 +23,9 @@ import codecarbon
 
 def clear_gpu_cache():
     """Clear GPU cache completely"""
-    torch.accelerator.empty_cache()
-    torch.accelerator.synchronize()
+    if torch.accelerator.is_available():
+        torch.accelerator.empty_cache()
+        torch.accelerator.synchronize()
     gc.collect()
 
 def _left_trim_batch(batch, pad_token_id):
@@ -136,7 +137,8 @@ def measure_detailed_performance(model, tokenizer, data_source, num_runs=3, max_
                 do_sample=False,
                 pad_token_id=tokenizer.pad_token_id
             )
-    torch.accelerator.synchronize()  # Ensure warmup completed
+    if torch.accelerator.is_available():
+        torch.accelerator.synchronize()  # Ensure warmup completed
 
     # --- 3. MEASUREMENT LOOP ---
     latencies = [] # Stores latency per generation call (batch latency)
@@ -154,7 +156,8 @@ def measure_detailed_performance(model, tokenizer, data_source, num_runs=3, max_
 
             for _ in range(num_runs):
                 # Synchronize before starting the clock (Vital for precision)
-                torch.accelerator.synchronize()
+                if torch.accelerator.is_available():
+                    torch.accelerator.synchronize()
                 
                 start_time = time.perf_counter()
                 
@@ -168,7 +171,8 @@ def measure_detailed_performance(model, tokenizer, data_source, num_runs=3, max_
                 )
                 
                 # Synchronize before stopping the clock
-                torch.accelerator.synchronize()
+                if torch.accelerator.is_available():
+                    torch.accelerator.synchronize()
                 end_time = time.perf_counter()
 
                 # Calculations
@@ -429,8 +433,9 @@ def calibrate_idle_power(device="cuda", duration_seconds=30, verbose=True):
         print(f"   Clearing GPU cache...")
     
     # Clear GPU to true idle state
-    torch.accelerator.empty_cache()
-    torch.accelerator.synchronize()
+    if torch.accelerator.is_available():
+        torch.accelerator.empty_cache()
+        torch.accelerator.synchronize()
     
     # Initialize tracker
     tracker = EmissionsTracker(
@@ -583,7 +588,8 @@ def measure_energy_consumption(model, tokenizer, data_source, idle_power_watts=N
                 do_sample=False,
                 pad_token_id=tokenizer.pad_token_id
             )
-    torch.accelerator.synchronize()  # Ensure warmup completed
+    if torch.accelerator.is_available():
+        torch.accelerator.synchronize()  # Ensure warmup completed
 
     # --- 4. INITIALIZE ENERGY TRACKER ---
     # save_to_file=False keeps the environment clean for the book reader
@@ -608,7 +614,8 @@ def measure_energy_consumption(model, tokenizer, data_source, idle_power_watts=N
 
                 for _ in range(num_runs):
                     # Synchronize before starting generation (Vital for precision)
-                    torch.accelerator.synchronize()
+                    if torch.accelerator.is_available():
+                        torch.accelerator.synchronize()
                     
                     outputs = model.generate(
                         input_ids,
@@ -619,7 +626,8 @@ def measure_energy_consumption(model, tokenizer, data_source, idle_power_watts=N
                     )
                     
                     # Synchronize after generation
-                    torch.accelerator.synchronize()
+                    if torch.accelerator.is_available():
+                        torch.accelerator.synchronize()
 
                     # Count only NEW tokens for efficiency calculation
                     num_new_tokens = outputs.shape[1] - input_ids.shape[1]
@@ -741,7 +749,8 @@ def measure_memory_allocation(model, tokenizer, prompt, max_new_tokens=100, cach
     start_time = time.time()
     with torch.no_grad():
         outputs = model.generate(**generate_kwargs)
-    torch.accelerator.synchronize()
+    if torch.accelerator.is_available():
+        torch.accelerator.synchronize()
     elapsed = time.time() - start_time
 
     if torch.accelerator.is_available():
