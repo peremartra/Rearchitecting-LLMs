@@ -3,7 +3,9 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/peremartra/Rearchitecting-LLMs?style=social)](https://github.com/peremartra/Rearchitecting-LLMs/stargazers)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Runs on Colab (CUDA)](https://img.shields.io/badge/Runs%20on-Colab%20(CUDA)-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/)
+[![Runs on Apple Silicon (MPS)](https://img.shields.io/badge/Runs%20on-Apple%20Silicon%20(MPS)-000000?logo=apple&logoColor=white)](#-running-the-notebooks-on-a-mac-apple-silicon)
 
 
 Rearchitecting LLMs addresses the growing need for AI professionals who understand how LLMs work at a fundamental level—professionals who can create hyper-efficient models tailored to specific data and tasks rather than relying on one-size-fits-all solutions.
