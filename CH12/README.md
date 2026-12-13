@@ -1,4 +1,4 @@
-# Chapter 12: Capstone I — Replacing One Agent Call with a Specialized SLM in Production
+# Chapter 12: Case Study — Replacing One Agent Call with a Specialized SLM in Production
 
 This directory contains the notebooks for Chapter 12. They explore two practical parts of replacing an agent's API call with a specialized small language model: serving a structurally pruned model with vLLM, and estimating the effects of width alignment, attention-layer count, and serving costs.
 
