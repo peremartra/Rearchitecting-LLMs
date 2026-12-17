@@ -26,9 +26,9 @@ This chapter covers the **Knowledge Recovery** stage of our pipeline. The main t
 
 ### 3b. [CH06_NB03_Hands_on_qwen3_5.ipynb](https://github.com/peremartra/Rearchitecting-LLMs/blob/main/CH06/CH06_NB03_Hands_on_qwen3_5.ipynb)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/peremartra/Rearchitecting-LLMs/blob/main/CH06/CH06_NB03_Hands_on_qwen3_5.ipynb) [![nbviewer](https://raw.githubusercontent.com/jupyter/design/master/logos/Badges/nbviewer_badge.svg)](https://nbviewer.org/github/peremartra/Rearchitecting-LLMs/blob/main/CH06/CH06_NB03_Hands_on_qwen3_5.ipynb)
-- **LLM**: `google/gemma-3-270m` (Teacher: 18 blocks → Student: 14 blocks)
-- **Dataset**: `HuggingFaceTB/cosmopedia` (40,000 samples, 5 epochs)
-- **Description**: Extended hands-on challenge for Chapter 6. Applies Knowledge Distillation with hard & soft labels to train a 14-block student that surpasses the `oopere/gemma-3-270m-14L-distilled` baseline in at least one benchmark. Automatically generates a Hugging Face model card on completion. Requires an A100 GPU.
+- **LLM**: `Qwen/Qwen3.5-0.8B-Base` (Teacher: 24 blocks → Student: 20 blocks, `Qwen3.5-0.65B-Base-Rearchitected`)
+- **Dataset**: `HuggingFaceTB/cosmopedia` (40,000 samples, 1 epoch)
+- **Description**: Extended hands-on challenge for Chapter 6 using an open (non-gated) model. Applies depth pruning and Knowledge Distillation with hard & soft labels (Skew KLD) to recover a 20-block student and automatically generates a Hugging Face model card on completion. Requires an A100 GPU.
 
 ---
 

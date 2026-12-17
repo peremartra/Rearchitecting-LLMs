@@ -28,3 +28,16 @@ This directory contains the notebooks for Chapter 13. Starting from a LoRA fine-
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/peremartra/Rearchitecting-LLMs/blob/main/CH13/CH13_NB03_model_S.ipynb) [![nbviewer](https://raw.githubusercontent.com/jupyter/design/master/logos/Badges/nbviewer_badge.svg)](https://nbviewer.org/github/peremartra/Rearchitecting-LLMs/blob/main/CH13/CH13_NB03_model_S.ipynb)
 - **LLM**: Model **M** (teacher) → Model **S**
 - **Description**: Second cascade step: Model **S** is pruned from Model **M** (depth + width via `optipfair`) and distilled with **M** as its teacher, reusing the train/test split inherited from **M**'s handoff file.
+
+---
+
+### Routing and Family Evaluation
+
+### 4. [CH13_NB04_family_at_work.ipynb](https://github.com/peremartra/Rearchitecting-LLMs/blob/main/CH13/CH13_NB04_family_at_work.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/peremartra/Rearchitecting-LLMs/blob/main/CH13/CH13_NB04_family_at_work.ipynb) [![nbviewer](https://raw.githubusercontent.com/jupyter/design/master/logos/Badges/nbviewer_badge.svg)](https://nbviewer.org/github/peremartra/Rearchitecting-LLMs/blob/main/CH13/CH13_NB04_family_at_work.ipynb)
+- **LLMs**: Model **S** + Teacher **T** (cascaded routing by confidence threshold)
+- **Description**: Loads the published specialist family from Hugging Face Hub, benchmarks latency and accuracy across confidence escalation thresholds, and evaluates the end-to-end routing tradeoff on a T4 GPU.
+
+### 5. [CH13_NB05_hands_on_template.ipynb](https://github.com/peremartra/Rearchitecting-LLMs/blob/main/CH13/CH13_NB05_hands_on_template.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/peremartra/Rearchitecting-LLMs/blob/main/CH13/CH13_NB05_hands_on_template.ipynb) [![nbviewer](https://raw.githubusercontent.com/jupyter/design/master/logos/Badges/nbviewer_badge.svg)](https://nbviewer.org/github/peremartra/Rearchitecting-LLMs/blob/main/CH13/CH13_NB05_hands_on_template.ipynb)
+- **Description**: Reusable starter template for readers to build and cascade their own specialized model family on a custom domain.
