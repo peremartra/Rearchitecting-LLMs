@@ -196,6 +196,7 @@ Martra, P. (2026). *Rearchitecting LLMs: Structural techniques for efficient mod
   isbn={9781633434332},
   year={2026},
   publisher={Manning Publications},
-  url={[https://www.manning.com/books/rearchitecting-llms](https://www.manning.com/books/rearchitecting-llms)},
-  note={Manning Early Access Program (MEAP)}
+  url={https://www.manning.com/books/rearchitecting-llms}
 }
+```
+

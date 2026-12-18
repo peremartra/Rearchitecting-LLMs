@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this repository or the techniques described in the book, please cite the book using the metadata below."
+title: "Rearchitecting LLMs: Structural techniques for efficient models"
+type: software
+authors:
+  - family-names: "Martra"
+    given-names: "Pere"
+    orcid: "https://orcid.org/0009-0003-1058-5815"
+repository-code: "https://github.com/peremartra/Rearchitecting-LLMs"
+url: "https://www.manning.com/books/rearchitecting-llms"
+license: Apache-2.0
+preferred-citation:
+  type: book
+  title: "Rearchitecting LLMs: Structural techniques for efficient models"
+  authors:
+    - family-names: "Martra"
+      given-names: "Pere"
+      orcid: "https://orcid.org/0009-0003-1058-5815"
+  publisher:
+    name: "Manning Publications"
+  year: 2026
+  isbn: "978-1-63343-433-2"
+  url: "https://www.manning.com/books/rearchitecting-llms"
