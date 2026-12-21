@@ -43,14 +43,14 @@ Beyond these foundational techniques, the book introduces **original methodologi
 | ✅ | [2 · An end-to-end rearchitecting project](CH02/) | Full pipeline: prune and recover |
 | ✅ | [3 · A blueprint to modern transformers](CH03/) | GLU architectures, attention, and model internals |
 | **PART 2: HANDS-ON OPTIMIZATION** | | |
-| ✅ | [4 · Building smaller and faster LLMs with depth pruning](CH04/) | Block removal, caputure block importance with python hooks, evaluate pruning |
+| ✅ | [4 · Building smaller and faster LLMs with depth pruning](CH04/) | Block removal, capture block importance with python hooks, evaluate pruning |
 | ✅ | [5 · Shaping model architectures via width pruning](CH05/) | GLU neuron selection, data-driven pruning strategies |
 | ✅ | [6 · Knowledge recovery through distillation](CH06/) | Recovering capability after structural compression |
 | ✅ | [7 · Model specialization](CH07/) | LoRA / DoRA fine-tuning and quantization for domain tasks |
 | ✅ | [8 · Attention Optimization](CH08/) | KV cache, attention bypass, inference acceleration |
 | ✅ | [9 · Dynamic routing with Mixture of Experts](CH09) | Mixture of Experts (MoE) adapted to SLMs.  |
 | **PART 3: BEYOND THE BLACK BOX** | | |
-| ✅ | [10 · Exploring the Trasformer Black Box](CH10) | Activation analysis and behavioral interpretability |
+| ✅ | [10 · Exploring the Transformer Black Box](CH10) | Activation analysis and behavioral interpretability |
 | ✅ | [11 · Precision pruning for bias](CH11) | Fair pruning: removing demographic bias at neuron level |
 | ✅ | [12 · Case study — Replacing one agent call with a specialized SLM in production](CH12) by [Ishita Verma](https://www.linkedin.com/in/ishitaverma17)| Replacing API calls with a specialized SLM |
 | ✅ | [13 · Capstone II — Creating a model family for agents](CH13)  | Create 3 different models from a base one |
@@ -87,20 +87,24 @@ Every chapter in this book includes a specific Hands-on Lab designed to push you
 
 ## 🎓 Using this book in a course
 
-Teaching with *Rearchitecting LLMs*? A class, a study group or a company reading group can run the hands-on labs together using a fork of this repository.
+Teaching with *Rearchitecting LLMs*? A university class, study group, or company reading group can run the hands-on labs together using a dedicated copy of this repository.
 
-1. **Fork once per cohort.** The instructor forks this repo and enables *Settings → General → Features → Discussions* in the fork. Notebooks keep opening from this repository through the Colab badges, so students always run the latest version.
-2. **Seed the discussions.** In the fork's *Actions* tab, enable workflows and run **Seed cohort discussions** ([direct link](../../actions/workflows/seed_discussions.yml)). It copies the *Hands-on Discussion* of every chapter from CH02 to CH13 (Chapter 1 has none), with the same labels (`CH06`, `hands-on labs`), so you can filter the fork's discussions exactly as in the link above. It is safe to run more than once.
+1. **Create one repo per cohort.** Choose the visibility you need:
+   * **Private (recommended for graded university courses or internal teams):** Click **Use this template → Create a new repository** and set visibility to **Private** (GitHub does not allow private forks of public repositories).
+   * **Public (open study groups):** Click **Fork**.
+   * In both cases, enable **Settings → General → Features → Discussions** in your new repo. Notebooks keep opening from this upstream repository through the Colab badges, so students always run the latest version.
+2. **Seed the discussions.** In your repo's **Actions** tab, enable workflows and run **Seed cohort discussions** (leave `dry_run` unchecked). It copies the Hands-on Discussion of every chapter from CH02 to CH13 (Chapter 1 has none) with the same labels (`CH06`, `hands-on labs`), so you can filter discussions by chapter. It is safe to run more than once.
 3. **Students answer inside the thread.** Each student posts one comment following the results template at the end of the discussion (exercise attempted, model, hardware and versions, configurations tried, results, match with the chapter, key insight, link). Numbers that don't match the chapter are as useful as those that do, and failed runs and OOM errors count. Replies are for peer review.
 4. **Hardware.** Most labs run on a free Colab T4. Those needing an L4 or A100 say so in the chapter README, and the Chapter 6 challenge can be explored by changing configuration even without an A100. Students with an Apple Silicon Mac can also run most labs locally: see [Running the notebooks on a Mac](#-running-the-notebooks-on-a-mac-apple-silicon).
 
 **Good to know**
-- Enabling Actions in the fork also enables this repository's notebook-cleanup workflow, which amends and force-pushes any push that touches `.ipynb` files. Don't push notebooks to `main`; share them as Colab links or Gists. Once the discussions are seeded, you can disable Actions again in the fork's settings.
-- A fork of a public repo is public, so submissions are visible to everyone. Tell students before they post.
-- Use *Sync fork* to pick up new notebooks and fixes.
-- The repo is Apache-2.0: keep the LICENSE and cite the book (see below).
 
-**Running a course with this book?** I'd like to hear about it: open a Discussion in the *Courses* category.
+* Enabling Actions in your repo also enables this repository's notebook-cleanup workflow, which amends and force-pushes any push that touches `.ipynb` files. Don't push notebooks to `main`; share them as Colab links or Gists. Once the discussions are seeded, you can disable Actions again in your repo's settings.
+* A fork of a public repo is always public, so student submissions are visible to everyone. If you need privacy for graded work or institutional compliance (GDPR/FERPA), use **Use this template** to create a private repo instead.
+* Forks can use **Sync fork** to pull updates to local files. Private repos created from the template do not sync automatically, though Colab badges still point to the latest notebooks here.
+* The repo is Apache-2.0: keep the `LICENSE` and cite the book (see below).
+
+Running a course with this book? I'd like to hear about it: open a Discussion in the **Courses** category.
 
 **[→ Explore all Hands-on Labs Discussions](https://github.com/peremartra/Rearchitecting-LLMs/discussions?discussions_q=is%3Aopen+label%3A%22hands-on+labs%22)**
 
